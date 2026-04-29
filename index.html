@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Request Form — Nogatech</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F2;
+    --surface: #FFFFFF;
+    --border: #E2DDD8;
+    --border-focus: #1A1A1A;
+    --text-primary: #1A1A1A;
+    --text-secondary: #6B6560;
+    --text-muted: #9E9992;
+    --accent: #C8A882;
+    --accent-dark: #A88860;
+    --urgent: #D94F3D;
+    --normal: #2D7D52;
+    --planned: #3A6EA5;
+    --tag-bg: #F0EDE8;
+    --shadow: 0 2px 16px rgba(0,0,0,0.06);
+    --radius: 10px;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  .page-wrapper { max-width: 740px; margin: 0 auto; }
+
+  .form-header {
+    margin-bottom: 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+  }
+  .brand-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .brand-sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+  .form-id-badge {
+    background: var(--text-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 8px;
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 0 0 28px; }
+
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; }
+  .field label .required { color: var(--urgent); margin-left: 2px; }
+  .field label .hint { font-weight: 400; color: var(--text-muted); font-size: 11px; margin-left: 4px; }
+
+  input[type="text"], input[type="date"], select, textarea {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(26,26,26,0.06);
+  }
+  textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 13px;
+  }
+
+  .priority-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .priority-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--bg);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .priority-chip input[type="radio"] { display: none; }
+  .priority-chip .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .priority-chip.urgent .dot { background: var(--urgent); }
+  .priority-chip.normal .dot { background: var(--normal); }
+  .priority-chip.planned .dot { background: var(--planned); }
+
+  .type-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .type-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--bg);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .type-chip input { display: none; }
+  .type-chip .icon { font-size: 14px; }
+
+  .info-box {
+    background: #FEF9F1;
+    border: 1px solid #F0D9B0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    color: #8A6020;
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+  .info-box strong { font-weight: 600; }
+
+  .sla-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+  .sla-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid #E8D9B8;
+  }
+  .sla-table td {
+    padding: 9px 12px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid #F5EDD9;
+    vertical-align: middle;
+  }
+  .sla-table tr:last-child td { border-bottom: none; }
+  .sla-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .badge-urgent { background: #FDF1EF; color: var(--urgent); }
+  .badge-normal { background: #EEF7F2; color: var(--normal); }
+  .badge-planned { background: #EEF4FB; color: var(--planned); }
+
+  .upload-zone {
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--bg);
+    transition: border-color 0.15s;
+  }
+  .upload-zone:hover { border-color: var(--accent); }
+  .upload-zone .upload-icon { font-size: 22px; margin-bottom: 6px; }
+  .upload-zone p { font-size: 13px; color: var(--text-secondary); }
+  .upload-zone small { font-size: 11px; color: var(--text-muted); }
+
+  .submit-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .submit-note { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  .btn-submit {
+    background: var(--text-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 32px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-submit:hover { background: #333; }
+
+  .toast {
+    position: fixed;
+    bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #1A1A1A; color: #fff;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* JS-driven selected states */
+  .priority-chip.selected-urgent { background: #FDF1EF; border-color: var(--urgent); color: var(--urgent); }
+  .priority-chip.selected-normal { background: #EEF7F2; border-color: var(--normal); color: var(--normal); }
+  .priority-chip.selected-planned { background: #EEF4FB; border-color: var(--planned); color: var(--planned); }
+  .type-chip.selected { background: var(--text-primary); border-color: var(--text-primary); color: #fff; }
+
+  @media (max-width: 560px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .form-header { flex-direction: column; }
+    .brand-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <div class="form-header">
+    <div>
+      <div class="brand-label">Nogatech Beauty Equipment</div>
+      <div class="brand-title">Marketing Request Form</div>
+      <div class="brand-sub">Phiếu yêu cầu hỗ trợ từ phòng Marketing</div>
+    </div>
+    <div class="form-id-badge" id="form-id">MRF-2026-001</div>
+  </div>
+  <div class="divider"></div>
+
+  <form id="mrf">
+
+    <!-- 01 Thông tin người yêu cầu -->
+    <div class="section">
+      <div class="section-title">01 — Thông tin người yêu cầu</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Họ và tên <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="VD: Nguyễn Văn A" required>
+        </div>
+        <div class="field">
+          <label>Phòng ban</label>
+          <div class="select-wrap">
+            <select id="dept">
+              <option value="" disabled selected>Chọn phòng ban</option>
+              <option>Kinh doanh miền Bắc</option>
+              <option>Kinh doanh miền Nam</option>
+              <option>Chăm sóc khách hàng</option>
+              <option>Ban Giám đốc</option>
+              <option>Phòng ban khác</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Số điện thoại / Zalo</label>
+          <input type="text" id="phone" placeholder="VD: 0901 234 567">
+        </div>
+        <div class="field">
+          <label>Ngày gửi yêu cầu</label>
+          <input type="date" id="req-date">
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Loại yêu cầu -->
+    <div class="section">
+      <div class="section-title">02 — Loại yêu cầu <span style="font-weight:400;font-size:10px;color:var(--text-muted);text-transform:none;letter-spacing:0">&nbsp;(có thể chọn nhiều)</span></div>
+      <div class="type-group" id="type-group">
+        <label class="type-chip" data-val="Tài liệu bán hàng"><span class="icon">📄</span> Tài liệu bán hàng</label>
+        <label class="type-chip" data-val="Thiết kế / Banner"><span class="icon">🎨</span> Thiết kế / Banner</label>
+        <label class="type-chip" data-val="Content mạng xã hội"><span class="icon">📱</span> Content mạng xã hội</label>
+        <label class="type-chip" data-val="Chạy quảng cáo"><span class="icon">🎯</span> Chạy quảng cáo</label>
+        <label class="type-chip" data-val="Sự kiện / Hội thảo"><span class="icon">🎪</span> Sự kiện / Hội thảo</label>
+        <label class="type-chip" data-val="Quà tặng / Voucher"><span class="icon">🎁</span> Quà tặng / Voucher</label>
+        <label class="type-chip" data-val="Báo cáo / Phân tích"><span class="icon">📊</span> Báo cáo / Phân tích</label>
+        <label class="type-chip" data-val="Email / Tin nhắn mẫu"><span class="icon">💬</span> Email / Tin nhắn mẫu</label>
+        <label class="type-chip" data-val="Khác"><span class="icon">➕</span> Khác</label>
+      </div>
+    </div>
+
+    <!-- 03 Chi tiết yêu cầu -->
+    <div class="section">
+      <div class="section-title">03 — Chi tiết yêu cầu</div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label>Tiêu đề yêu cầu <span class="required">*</span></label>
+          <input type="text" id="title" placeholder="VD: Cần brochure giới thiệu máy X cho khách spa tháng 5" required>
+        </div>
+        <div class="field">
+          <label>Mô tả chi tiết <span class="required">*</span> <span class="hint">— Càng cụ thể, Marketing làm càng nhanh và chuẩn</span></label>
+          <textarea id="desc" placeholder="Mô tả cụ thể: cần gì, dùng để làm gì, gặp khách nào, ở đâu...&#10;VD: Cần 1 tờ brochure A4 giới thiệu máy điều trị da X-5000, gặp 3 khách spa cao cấp tại Q1 tuần tới. Cần tone sang trọng, nhấn tính năng RF và kết quả lâm sàng." required></textarea>
+        </div>
+        <div class="field">
+          <label>Đối tượng khách hàng mục tiêu <span class="required">*</span></label>
+          <input type="text" id="target" placeholder="VD: Chủ spa cao cấp, Bác sĩ thẩm mỹ, Khách mua máy tại nhà...">
+        </div>
+        <div class="field">
+          <label>Sản phẩm / Dịch vụ liên quan</label>
+          <input type="text" id="product" placeholder="VD: Máy RF X-5000, Combo chăm sóc da mùa hè...">
+        </div>
+        <div class="field">
+          <label>Tài liệu / File tham khảo <span class="hint">— nếu có</span></label>
+          <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+            <div class="upload-icon">📎</div>
+            <p>Click để đính kèm file hoặc hình ảnh tham khảo</p>
+            <small>PDF, JPG, PNG, DOCX — tối đa 10MB mỗi file</small>
+            <input type="file" id="file-input" multiple style="display:none" onchange="showFiles(this)">
+          </div>
+          <div id="file-list" style="font-size:12px;color:var(--text-secondary);margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Thời gian & Ưu tiên -->
+    <div class="section">
+      <div class="section-title">04 — Thời gian & Mức độ ưu tiên</div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-2">
+          <div class="field">
+            <label>Deadline mong muốn <span class="required">*</span></label>
+            <input type="date" id="deadline" required>
+          </div>
+          <div class="field">
+            <label>Thời điểm sử dụng cụ thể</label>
+            <input type="text" id="use-time" placeholder="VD: Hội thảo 15/5, họp khách tuần sau...">
+          </div>
+        </div>
+        <div class="field">
+          <label>Mức độ ưu tiên <span class="required">*</span></label>
+          <div class="priority-group" id="priority-group">
+            <label class="priority-chip urgent" data-val="urgent">
+              <span class="dot"></span> 🔴 Gấp — cần trong 1–2 ngày
+            </label>
+            <label class="priority-chip normal" data-val="normal">
+              <span class="dot"></span> 🟢 Bình thường — 3–5 ngày
+            </label>
+            <label class="priority-chip planned" data-val="planned">
+              <span class="dot"></span> 🔵 Lên kế hoạch — trên 1 tuần
+            </label>
+          </div>
+        </div>
+        <div class="info-box">
+          <strong>📋 Cam kết SLA của phòng Marketing</strong>
+          <table class="sla-table">
+            <tr>
+              <th>Mức độ</th><th>Phản hồi</th><th>Hoàn thành</th>
+            </tr>
+            <tr>
+              <td><span class="sla-badge badge-urgent">Gấp</span></td>
+              <td>Trong vòng 2 giờ</td>
+              <td>1–2 ngày làm việc</td>
+            </tr>
+            <tr>
+              <td><span class="sla-badge badge-normal">Bình thường</span></td>
+              <td>Trong ngày</td>
+              <td>3–5 ngày làm việc</td>
+            </tr>
+            <tr>
+              <td><span class="sla-badge badge-planned">Kế hoạch</span></td>
+              <td>Trong ngày</td>
+              <td>Theo lịch thống nhất</td>
+            </tr>
+          </table>
+          <div style="margin-top:10px;">⚠️ Mức <strong>Gấp</strong> tối đa 2 lần/tháng/người. Lạm dụng sẽ bị chuyển xuống Bình thường.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 Mục tiêu & Kênh -->
+    <div class="section">
+      <div class="section-title">05 — Mục tiêu & Kênh sử dụng</div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label>Mục tiêu chính của yêu cầu này <span class="required">*</span></label>
+          <div class="select-wrap">
+            <select id="goal" required>
+              <option value="" disabled selected>Chọn mục tiêu</option>
+              <option>Chốt deal / Thuyết phục khách hàng mới</option>
+              <option>Nuôi dưỡng khách hàng tiềm năng</option>
+              <option>Hỗ trợ sự kiện / Demo sản phẩm</option>
+              <option>Tăng nhận diện thương hiệu</option>
+              <option>Upsell / Cross-sell khách hiện hữu</option>
+              <option>Mục tiêu khác</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Kênh phân phối / Sử dụng</label>
+          <div class="type-group" id="channel-group">
+            <label class="type-chip" data-val="In ấn">🖨️ In ấn</label>
+            <label class="type-chip" data-val="Facebook">📘 Facebook</label>
+            <label class="type-chip" data-val="Zalo OA">💬 Zalo OA</label>
+            <label class="type-chip" data-val="Email">📧 Email</label>
+            <label class="type-chip" data-val="TikTok">🎵 TikTok</label>
+            <label class="type-chip" data-val="Thuyết trình">📊 Thuyết trình</label>
+            <label class="type-chip" data-val="Website">🌐 Website</label>
+            <label class="type-chip" data-val="Khác">➕ Khác</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Lưu ý đặc biệt / Yêu cầu thêm</label>
+          <textarea id="notes" placeholder="Tone thương hiệu, màu sắc, điều cần tránh, reference mẫu bạn thích..." style="min-height:70px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="section" style="background:var(--tag-bg);border-style:dashed;">
+      <div class="submit-area">
+        <div class="submit-note">
+          ✅ Vui lòng kiểm tra kỹ thông tin trước khi gửi.<br>
+          Marketing sẽ xác nhận tiếp nhận qua Zalo trong thời gian SLA cam kết.
+        </div>
+        <button type="button" class="btn-submit" onclick="handleSubmit()">Gửi yêu cầu →</button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<div class="toast" id="toast">✅ Yêu cầu đã được gửi thành công!</div>
+
+<script>
+  // Set today date
+  const today = new Date();
+  const ymd = today.toISOString().split('T')[0];
+  document.getElementById('req-date').value = ymd;
+
+  // Auto form ID
+  const rnd = String(Math.floor(Math.random() * 900) + 100);
+  document.getElementById('form-id').textContent = 'MRF-' + today.getFullYear() + '-' + rnd;
+
+  // Toggle type chips
+  document.querySelectorAll('#type-group .type-chip, #channel-group .type-chip').forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      this.classList.toggle('selected');
+    });
+  });
+
+  // Priority chips
+  var selectedPriority = null;
+  document.querySelectorAll('#priority-group .priority-chip').forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('#priority-group .priority-chip').forEach(function(c) {
+        c.classList.remove('selected-urgent', 'selected-normal', 'selected-planned');
+      });
+      var val = this.getAttribute('data-val');
+      selectedPriority = val;
+      this.classList.add('selected-' + val);
+    });
+  });
+
+  // Show uploaded files
+  function showFiles(input) {
+    var list = document.getElementById('file-list');
+    if (!input.files.length) { list.textContent = ''; return; }
+    var names = [];
+    for (var i = 0; i < input.files.length; i++) {
+      names.push('📎 ' + input.files[i].name);
+    }
+    list.textContent = names.join('  ·  ');
+  }
+
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4ctDZStY8dfQtjU3S3JzPA1tQv86Wzbbjgeyu53lzO0Ck3ksaiGx40ndYOPOkdCF2/exec';
+
+  // Submit
+  function handleSubmit() {
+    var name = document.getElementById('name').value.trim();
+    var dept = document.getElementById('dept').value || 'Không điền';
+    var phone = document.getElementById('phone').value.trim() || 'Không điền';
+    var title = document.getElementById('title').value.trim();
+    var desc = document.getElementById('desc').value.trim();
+    var deadline = document.getElementById('deadline').value;
+    var goal = document.getElementById('goal').value;
+    var formId = document.getElementById('form-id').textContent;
+    var reqDate = document.getElementById('req-date').value;
+    var target = document.getElementById('target').value.trim() || 'Không điền';
+    var product = document.getElementById('product').value.trim() || 'Không điền';
+    var useTime = document.getElementById('use-time').value.trim() || 'Không điền';
+    var notes = document.getElementById('notes').value.trim() || 'Không có';
+
+    var reqTypes = [];
+    document.querySelectorAll('#type-group .type-chip.selected').forEach(function(c) {
+      reqTypes.push(c.getAttribute('data-val'));
+    });
+    var reqType = reqTypes.length ? reqTypes.join(', ') : 'Không chọn';
+
+    var channels = [];
+    document.querySelectorAll('#channel-group .type-chip.selected').forEach(function(c) {
+      channels.push(c.getAttribute('data-val'));
+    });
+    var channelStr = channels.length ? channels.join(', ') : 'Không chọn';
+
+    var priorityMap = {
+      urgent: '🔴 Gấp — 1-2 ngày',
+      normal: '🟢 Bình thường — 3-5 ngày',
+      planned: '🔵 Kế hoạch — trên 1 tuần'
+    };
+    var priorityLabel = selectedPriority ? priorityMap[selectedPriority] : null;
+
+    if (!name || !title || !desc || !deadline || !goal || !priorityLabel) {
+      alert('Vui lòng điền đầy đủ các trường bắt buộc (*)');
+      return;
+    }
+
+    var btn = document.querySelector('.btn-submit');
+    btn.textContent = 'Đang gửi...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    var payload = {
+      form_id: formId,
+      from_name: name,
+      dept: dept,
+      phone: phone,
+      req_date: reqDate,
+      req_type: reqType,
+      title: title,
+      description: desc,
+      target: target,
+      product: product,
+      deadline: deadline,
+      priority: priorityLabel,
+      use_time: useTime,
+      goal: goal,
+      channels: channelStr,
+      notes: notes
+    };
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function() {
+      btn.textContent = '✅ Đã gửi thành công!';
+      btn.style.background = '#2D7D52';
+      btn.style.opacity = '1';
+      var toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); }, 4000);
+    })
+    .catch(function() {
+      btn.textContent = 'Gửi yêu cầu →';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      alert('Gửi thất bại. Vui lòng kiểm tra kết nối và thử lại.');
+    });
+  }
+</script>
+</body>
+</html>
